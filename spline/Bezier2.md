@@ -121,7 +121,39 @@ $$
 
 ### 二次 Bezier 曲线
 
+$$
+ p(t) = \sum_{i=0}^{n} P_i B_{i,n}(t) \qquad t \in [0,1] 
+$$
 
+当 n=2 时，有 3 个控制点 $p_0$、$p_1$ 和 $p_2$，Bezier 多项式是二次多项式： 
+$$
+p(t) = \sum_{i=0}^{2} P_i B_{i,2}(t) = P_0 B_{0,2}(t) + P_1 B_{1,2}(t) + P_2 B_{2,2}(t)
+$$
+
+$$
+\begin{aligned} B_{0,2}(t) &= \frac{n!}{i!(n-i)!} t^i (1-t)^{n-i} = \frac{2!}{0!(2-0)!} t^0 (1-t)^{2-0} \\ &= (1-t)^2 \end{aligned}
+$$
+
+$$
+\begin{aligned} B_{1,2}(t) &= \frac{n!}{i!(n-i)!} t^i (1-t)^{n-i} = \frac{2!}{1!(2-1)!} t^1 (1-t)^{2-1} \\ &= 2t(1-t) \end{aligned}
+$$
+
+$$
+\begin{aligned} B_{2,2}(t) &= \frac{n!}{i!(n-i)!} t^i (1-t)^{n-i} = \frac{2!}{2!(2-2)!} t^2 (1-t)^{2-2} \\ &= t^2 \end{aligned}
+$$
+
+因此：
+$$
+\begin{aligned} p(t) &= \sum_{i=0}^{2} P_i B_{i,2}(t) = P_0 B_{0,2}(t) + P_1 B_{1,2}(t) + P_2 B_{2,2}(t) \\ 
+&= (1-t)^2 P_0 + 2t(1-t) P_1 + t^2 P_2 \\
+&=(P_2-2P_1+P_0)t^2+2(P_1-P_0)t+P_0
+\end{aligned}
+$$
+所以二次 Bezier 曲线为抛物线，其矩阵形式为：
+$$
+p(t) = \begin{bmatrix} t^2 & t & 1 \end{bmatrix} \cdot \begin{bmatrix} 1 & -2 & 1 \\ -2 & 2 & 0 \\ 1 & 0 & 0 \end{bmatrix} \cdot \begin{bmatrix} P_0 \\ P_1 \\ P_2 \end{bmatrix}
+$$
+![](images/bezier2.gif)
 
 ## 参考
 
